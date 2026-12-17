@@ -1,8 +1,17 @@
 # Asgard (home to all of my science)
 
-Asgard is the root of my science workflow, tying together my research projects (`mimir`), Python workflows (`sindri`), Julia tools (`brokkr`), and shell utilities for setting up on remote machines (`ratatosk`).
+Asgard is the root of my science workflow. Each part is named after a figure from Norse mythology:
 
-### Cloning
+| Folder | Holds | Named after |
+|---|---|---|
+| `mimir` | research projects and papers | Mimir, keeper of the well of wisdom, which Odin gave an eye to drink from |
+| `sindri` | Python packages | Sindri, the dwarf at the forge, who made the treasures of the gods with his brother Brokkr |
+| `brokkr` | Julia tools | Brokkr, the dwarf at the bellows, brother of Sindri |
+| `ratatoskr` | shell setup for remote machines | Ratatoskr, the squirrel who carries messages up and down the World Tree |
+| `bragi` | LaTeX writing templates | Bragi, god of poetry |
+| `freyja` | prototyping sandbox | Freyja, who taught seidr to the gods |
+
+## Getting set up
 
 Asgard uses recursive Git submodules. Clone it and its submodules in one shot:
 
@@ -28,7 +37,7 @@ After cloning, submodules will be left in a detached HEAD state. I provide a few
 
 > **Note:** You should never work in a detached HEAD state; always run `checkout_repo_defaults.sh` and `update_repo_remotes.sh` after cloning or after pulling changes that update submodule pointers.
 
-### Keeping everything up to date
+## Keeping everything up to date
 
 To pull the latest changes for all submodules, run:
 
@@ -56,7 +65,7 @@ To push all unpushed commits across every submodule and the root repo, run:
 
 Submodules are pushed before the root so that no parent pointer ever references a commit that has not yet been pushed to the remote.
 
-### File structure
+## Project layout
 
 ```text
 Asgard/
@@ -68,3 +77,7 @@ Asgard/
 ├── sindri/  # Python workflows
 └── tools/  # scripts for managing this repo
 ```
+
+## License
+
+This project is licensed under the MIT License; see the [LICENSE](./LICENSE) file for details.
