@@ -1,7 +1,5 @@
 # Asgard (home to all of my science)
 
-Asgard is the root of my science workflow.
-
 ## Getting set up
 
 Asgard uses recursive Git submodules. Clone it and its submodules in one shot:
