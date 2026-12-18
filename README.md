@@ -1,15 +1,6 @@
 # Asgard (home to all of my science)
 
-Asgard is the root of my science workflow. Each part is named after a figure from Norse mythology:
-
-| Folder | Holds | Named after |
-|---|---|---|
-| `mimir` | research projects and papers | Mimir, keeper of the well of wisdom, which Odin gave an eye to drink from |
-| `sindri` | Python packages | Sindri, the dwarf at the forge, who made the treasures of the gods with his brother Brokkr |
-| `brokkr` | Julia tools | Brokkr, the dwarf at the bellows, brother of Sindri |
-| `ratatoskr` | shell setup for remote machines | Ratatoskr, the squirrel who carries messages up and down the World Tree |
-| `bragi` | LaTeX writing templates | Bragi, god of poetry |
-| `freyja` | prototyping sandbox | Freyja, who taught seidr to the gods |
+Asgard is the root of my science workflow.
 
 ## Getting set up
 
