@@ -57,7 +57,7 @@ Submodules are pushed before the root so that no parent pointer ever references 
 ## Project layout
 
 ```text
-Asgard/
+Asgard/  # project root
 ├── bragi/  # LaTeX writing templates
 ├── brokkr/  # Julia tools
 ├── freyja/  # prototyping sandbox
