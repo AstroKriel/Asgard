@@ -17,7 +17,7 @@ update_repo() {
     local pull_output
     echo "$remote_repo_name"
     echo "  path: $repo_path"
-    if pull_output=$(git -C "$repo_path" pull --ff-only 2>&1); then
+    if pull_output=$(git -C "$repo_path" pull --ff-only --no-rebase 2>&1); then
         if echo "$pull_output" | grep -q "^Already up to date"; then
             echo "  update: already up to date"
         else
