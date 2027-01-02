@@ -11,6 +11,7 @@
 	url = ../Sandbox.git
 	branch = main
 	ignore = all
+	update = none
 [submodule "ratatoskr"]
 	path = ratatoskr
 	url = ../ShellTools.git
@@ -20,6 +21,7 @@
 	path = brokkr
 	url = ../JuliaRoutines.git
 	branch = main
+	update = none
 [submodule "bragi"]
 	path = bragi
 	url = ../LaTeXHelpers.git
