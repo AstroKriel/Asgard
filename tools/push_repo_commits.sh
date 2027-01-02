@@ -62,10 +62,15 @@ push_repo() {
 root_dir="$(realpath "${1:-.}")"
 failed_paths=()
 
-## submodules first (depth-first = leaves before parents), then the root repo
+## git lists each submodule before the ones inside it, so go through the list backwards: what is inside goes first
+submodule_paths=()
 while read -r submodule_path; do
-    push_repo "$root_dir/$submodule_path"
+    submodule_paths+=("$submodule_path")
 done < <(git -C "$root_dir" submodule foreach --recursive --quiet 'echo "$displaypath"')
+
+for ((index = ${#submodule_paths[@]} - 1; index >= 0; index--)); do
+    push_repo "$root_dir/${submodule_paths[index]}"
+done
 
 push_repo "$root_dir"
 
