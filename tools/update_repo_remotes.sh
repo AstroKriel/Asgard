@@ -41,6 +41,13 @@ root_dir="$(realpath "${1:-.}")"
 
 update_repo "$root_dir"
 
-git -C "$root_dir" submodule foreach --recursive --quiet 'echo "$displaypath"' | while read -r submodule_path; do
-    update_repo "$root_dir/$submodule_path"
-done
+## each line holds the path of a submodule and its `branch` in .gitmodules, which is empty for a pinned one
+while IFS=$'\t' read -r submodule_path bookmark_branch; do
+    if [ -n "$bookmark_branch" ]; then
+        update_repo "$root_dir/$submodule_path"
+    else
+        echo "$submodule_path"
+        echo "  update: SKIPPED (pinned: no branch in .gitmodules)"
+        echo ""
+    fi
+done < <(git -C "$root_dir" submodule foreach --recursive --quiet 'printf "%s\t%s\n" "$displaypath" "$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch")"')
