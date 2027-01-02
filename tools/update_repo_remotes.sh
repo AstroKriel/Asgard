@@ -29,6 +29,7 @@ update_repo() {
         ## likely detached HEAD or merge conflict — surface the error
         echo "  update: FAILED"
         echo "$pull_output" | grep -v "^$" | sed 's/^    /  /' || true
+        failed_paths+=("$repo_path")
     fi
     echo ""
 }
@@ -38,9 +39,18 @@ update_repo() {
 ##
 
 root_dir="$(realpath "${1:-.}")"
+failed_paths=()
 
 update_repo "$root_dir"
 
-git -C "$root_dir" submodule foreach --recursive --quiet 'echo "$displaypath"' | while read -r submodule_path; do
+while read -r submodule_path; do
     update_repo "$root_dir/$submodule_path"
-done
+done < <(git -C "$root_dir" submodule foreach --recursive --quiet 'echo "$displaypath"')
+
+if [ ${#failed_paths[@]} -gt 0 ]; then
+    echo "Failed to update:"
+    for repo_path in "${failed_paths[@]}"; do
+        echo "  $repo_path"
+    done
+    exit 1
+fi

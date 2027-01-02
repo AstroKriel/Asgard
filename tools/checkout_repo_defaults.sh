@@ -16,7 +16,7 @@ checkout_default_branch() {
 
     ## query the remote to find its default branch rather than hardcoding 'main'
     local default_branch
-    default_branch=$(git -C "$repo_path" remote show origin 2>/dev/null | grep 'HEAD branch' | awk '{print $NF}')
+    default_branch=$(git -C "$repo_path" remote show origin 2>/dev/null | grep 'HEAD branch' | awk '{print $NF}' || true)
 
     echo "$remote_repo_name"
     echo "  path: $repo_path"
@@ -56,4 +56,5 @@ if [ ${#failed_paths[@]} -gt 0 ]; then
     for repo_path in "${failed_paths[@]}"; do
         echo "  $repo_path"
     done
+    exit 1
 fi
