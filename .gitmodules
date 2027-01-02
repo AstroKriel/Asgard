@@ -1,26 +1,26 @@
 [submodule "mimir"]
 	path = mimir
-	url = git@github.com:AstroKriel/ScienceVault.git
+	url = ../ScienceVault.git
 	branch = main
 [submodule "sindri"]
 	path = sindri
-	url = git@github.com:AstroKriel/PythonRoutines.git
+	url = ../PythonRoutines.git
 	branch = main
 [submodule "freyja"]
 	path = freyja
-	url = git@github.com:AstroKriel/Sandbox.git
+	url = ../Sandbox.git
 	branch = main
 	ignore = all
 [submodule "ratatoskr"]
 	path = ratatoskr
-	url = git@github.com:AstroKriel/ShellTools.git
+	url = ../ShellTools.git
 	branch = main
 	ignore = all
 [submodule "brokkr"]
 	path = brokkr
-	url = git@github.com:AstroKriel/JuliaRoutines.git
+	url = ../JuliaRoutines.git
 	branch = main
 [submodule "bragi"]
 	path = bragi
-	url = git@github.com:AstroKriel/LaTeXHelpers.git
+	url = ../LaTeXHelpers.git
 	branch = main
