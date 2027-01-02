@@ -56,4 +56,5 @@ if [ ${#failed_paths[@]} -gt 0 ]; then
     for repo_path in "${failed_paths[@]}"; do
         echo "  $repo_path"
     done
+    exit 1
 fi
