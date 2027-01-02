@@ -15,36 +15,31 @@ If, by mistake, you cloned without passing `--recurse-submodules`, then initiali
 git submodule update --init --recursive
 ```
 
-After cloning, submodules will be left in a detached HEAD state. I provide a few command line tools under `tools/` to help keep everything up to date:
+After cloning, submodules are left in a detached HEAD state. Run the update script once to put each of them on its default branch:
 
-| Script | Purpose |
-|---|---|
-| `show_repo_states.sh` | Shows the current branch and commit for every repo and submodule, or flags if it is in a detached HEAD state |
-| `checkout_repo_defaults.sh` | Checks every submodule out onto its remote default branch (run this after cloning) |
-| `update_repo_remotes.sh` | Pulls in the latest remote commits for every submodule |
-| `push_repo_commits.sh` | Pushes all unpushed commits in every submodule and the root repo |
-
-> **Note:** You should never work in a detached HEAD state; always run `checkout_repo_defaults.sh` and `update_repo_remotes.sh` after cloning or after pulling changes that update submodule pointers.
+```bash
+./update_local_copy.sh
+```
 
 ## Keeping everything up to date
 
-To pull the latest changes for all submodules, run:
+See what is uncommitted or unpushed, in Asgard and in every submodule:
 
 ```bash
-./tools/checkout_repo_defaults.sh
+./show_unsaved_work.sh
 ```
 
-This checks each submodule out onto its remote default branch. Do this before
-updating, especially after a fresh clone or after pulling root-repo changes that
-move submodule pointers.
-
-Then update all checked-out repos:
+Then update everything:
 
 ```bash
-./tools/update_repo_remotes.sh
+./update_local_copy.sh
 ```
 
-If a submodule has local uncommitted changes, `update_repo_remotes.sh` will skip it and flag it in the output rather than aborting, so it is always safe to run.
+This pulls Asgard, picks up changed submodule addresses, clones submodules that are missing, and brings every submodule to the latest commit of its default branch. A submodule on a feature branch is switched to its default branch, and the feature branch is kept. Uncommitted files stay as they are. If a repo cannot be updated, the others still are, and the script lists it at the end.
+
+The update stops before changing anything if a submodule has commits that are on no branch, because switching branches would leave them behind.
+
+> **Note:** afterwards, `git status` can list submodules as modified. They are on newer commits than the ones Asgard records.
 
 To push all unpushed commits across every submodule and the root repo, run:
 
@@ -53,6 +48,15 @@ To push all unpushed commits across every submodule and the root repo, run:
 ```
 
 Submodules are pushed before the root so that no parent pointer ever references a commit that has not yet been pushed to the remote.
+
+The update script is built from the tools under `tools/`, which can also be run on their own:
+
+| Script | Purpose |
+|---|---|
+| `show_repo_states.sh` | Shows the current branch and commit for every repo and submodule, or flags if it is in a detached HEAD state |
+| `checkout_repo_defaults.sh` | Checks every submodule out onto its remote default branch |
+| `update_repo_remotes.sh` | Pulls in the latest remote commits for Asgard and every submodule |
+| `push_repo_commits.sh` | Pushes all unpushed commits in every submodule and the root repo |
 
 ## Project layout
 
@@ -64,7 +68,9 @@ Asgard/  # project root
 ├── mimir/  # research projects
 ├── ratatoskr/  # tools for working on remote machines
 ├── sindri/  # Python workflows
-└── tools/  # scripts for managing this repo
+├── tools/  # scripts for managing this repo
+├── show_unsaved_work.sh  # lists uncommitted and unpushed work
+└── update_local_copy.sh  # updates Asgard and every submodule
 ```
 
 ## License
